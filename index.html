@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0d0d1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="DonDal Run - 집중하지 않으면 모든 것이 썩어갑니다">
+    <title>DonDal Run v3.0 - Final Edition</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             🏠 헤더
+             ═══════════════════════════════════════════════════════════ -->
+        <header class="header">
+            <div class="app-logo" id="header-title">돈달런</div>
+            <div class="don-balance">
+                <i class="fas fa-coins"></i>
+                <span id="header-don">0</span>
+            </div>
+        </header>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             📱 메인 화면
+             ═══════════════════════════════════════════════════════════ -->
+        <main class="screen active" id="main-screen">
+            <div class="screen-content">
+                
+                <!-- 카테고리 선택 (20개) -->
+                <section>
+                    <div class="section-title">
+                        <i class="fas fa-layer-group"></i>
+                        <span data-i18n="main.selectCategory">카테고리 선택</span>
+                    </div>
+                    <div class="category-grid" id="category-grid">
+                        <!-- JS에서 동적 생성 -->
+                    </div>
+                </section>
+                
+                <!-- 현재 티어 표시 -->
+                <section class="tier-display">
+                    <span class="tier-badge" id="tier-badge">Tier 1</span>
+                    <div id="tier-icon" style="font-size: 3rem; margin-bottom: 8px;">🥚</div>
+                    <div class="tier-name" id="tier-name">알</div>
+                    <div class="xp-bar">
+                        <div class="xp-fill" id="xp-fill" style="width: 0%;"></div>
+                    </div>
+                    <div class="tier-progress-text" id="tier-progress-text"></div>
+                </section>
+                
+                <!-- 🆕 Next Tier 프리뷰 (기대감 부여) -->
+                <section class="next-tier-preview" id="next-tier-preview">
+                    <span class="preview-current">🥚</span>
+                    <span class="preview-arrow">➡️</span>
+                    <div class="preview-next">
+                        <span class="preview-mystery">❓</span>
+                        <span class="preview-label">???</span>
+                    </div>
+                </section>
+                
+                <!-- 시간 설정 (1분 ~ 180분) -->
+                <section class="time-section">
+                    <div class="section-title">
+                        <i class="fas fa-clock"></i>
+                        <span data-i18n="main.setTime">집중 시간 설정</span>
+                    </div>
+                    <div class="time-display">
+                        <span class="time-value" id="time-value">25</span>
+                        <span class="time-unit" data-i18n="main.minutes">분</span>
+                    </div>
+                    <input type="range" class="time-slider" id="time-slider" min="1" max="180" step="1" value="25">
+                    <div class="time-presets">
+                        <button class="preset-btn" data-minutes="15">15<span data-i18n="main.minutes">분</span></button>
+                        <button class="preset-btn active" data-minutes="25">25<span data-i18n="main.minutes">분</span></button>
+                        <button class="preset-btn" data-minutes="45">45<span data-i18n="main.minutes">분</span></button>
+                        <button class="preset-btn" data-minutes="60">60<span data-i18n="main.minutes">분</span></button>
+                        <button class="preset-btn" data-minutes="90">90<span data-i18n="main.minutes">분</span></button>
+                        <button class="preset-btn" data-minutes="120">120<span data-i18n="main.minutes">분</span></button>
+                    </div>
+                </section>
+                
+                <!-- 시작 버튼 -->
+                <button class="start-btn" id="btn-start">
+                    <i class="fas fa-play"></i>
+                    <span data-i18n="main.start">시작하기</span>
+                </button>
+                
+            </div>
+        </main>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             ⏱️ 타이머 화면
+             ═══════════════════════════════════════════════════════════ -->
+        <div class="screen" id="timer-screen">
+            <div class="screen-content timer-content">
+                
+                <!-- 경고 배너 -->
+                <div class="warning-banner" id="warning-banner"></div>
+                
+                <!-- 캐릭터 영역 -->
+                <div class="character-area">
+                    <div class="status-ring"></div>
+                    <div class="character-visual hatch-stage-1" id="character-icon">🥚</div>
+                </div>
+                
+                <!-- 타이머 표시 -->
+                <div class="timer-display">
+                    <div class="timer-label" data-i18n="timer.remaining">남은 시간</div>
+                    <div class="timer-value" id="timer-value">25:00</div>
+                </div>
+                
+                <!-- 진행률 -->
+                <div class="progress-section">
+                    <div class="progress-label">
+                        <span data-i18n="timer.progress">부화 진행도</span>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+                    </div>
+                </div>
+                
+                <!-- 현재 형태 -->
+                <div class="current-form">
+                    <span data-i18n="timer.currentForm">현재 형태</span>:
+                    <span class="form-name" id="form-name">알</span>
+                </div>
+                
+                <!-- 격언 -->
+                <div class="quote-display" id="quote-display">"지금 이 순간이 미래를 만든다"</div>
+                
+                <!-- 버튼들 -->
+                <div class="timer-buttons">
+                    <button class="timer-btn btn-pause" id="btn-pause">
+                        <i class="fas fa-pause"></i>
+                        <span data-i18n="timer.pause">일시정지</span>
+                    </button>
+                    <button class="timer-btn btn-giveup" id="btn-giveup">
+                        <i class="fas fa-flag"></i>
+                        <span data-i18n="timer.giveUp">포기</span>
+                    </button>
+                    
+                    <!-- 🆕 즉시 성공 버튼 (개발자 모드 전용) -->
+                    <button class="timer-btn btn-instant hidden" id="btn-instant">
+                        <i class="fas fa-bolt"></i>
+                        <span data-i18n="timer.instantSuccess">⚡ 즉시 성공</span>
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             📊 결과 화면
+             ═══════════════════════════════════════════════════════════ -->
+        <div class="screen" id="result-screen">
+            <div class="screen-content result-content">
+                
+                <div class="result-character" id="result-character">🥚</div>
+                
+                <h2 class="result-title" id="result-title">🎉 진화 완료!</h2>
+                <p class="result-desc" id="result-desc">당신의 집중이 새로운 형태를 탄생시켰습니다!</p>
+                
+                <!-- 새 형태 알림 (진화 시에만 표시) -->
+                <div class="new-form-notice hidden" id="new-form-section">
+                    <div class="new-form-label" data-i18n="result.newForm">새 형태</div>
+                    <div class="new-form-icon" id="new-form-icon">🐣</div>
+                    <div class="new-form-name" id="new-form-name">아기 드래곤</div>
+                </div>
+                
+                <div class="result-stats">
+                    <div class="stat-row">
+                        <span class="stat-label" data-i18n="result.earned">획득 Don</span>
+                        <span class="stat-value don" id="earned-don">+0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label" data-i18n="result.totalXP">누적 경험치</span>
+                        <span class="stat-value" id="total-xp">0 XP</span>
+                    </div>
+                </div>
+                
+                <div class="result-buttons">
+                    <button class="btn-home" id="btn-home">
+                        <i class="fas fa-home"></i>
+                        <span data-i18n="result.backToHome">홈으로</span>
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             📖 도감 화면
+             ═══════════════════════════════════════════════════════════ -->
+        <div class="screen" id="pokedex-screen">
+            <div class="screen-content">
+                <h2 class="screen-title" data-i18n="pokedex.title">창조물 도감</h2>
+                
+                <div class="pokedex-stat">
+                    <div class="pokedex-stat-value" id="pokedex-collected">0 / 0</div>
+                    <div class="pokedex-stat-label" data-i18n="pokedex.collected">수집 현황</div>
+                </div>
+                
+                <div id="pokedex-list">
+                    <!-- JS에서 동적 생성 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             🛒 상점 화면
+             ═══════════════════════════════════════════════════════════ -->
+        <div class="screen" id="shop-screen">
+            <div class="screen-content">
+                <h2 class="screen-title" data-i18n="shop.title">상점</h2>
+                
+                <div class="shop-section">
+                    <div class="shop-section-title">
+                        <i class="fas fa-unlock"></i>
+                        <span data-i18n="shop.categories">카테고리 해금</span>
+                    </div>
+                    <div class="shop-grid" id="shop-categories">
+                        <!-- JS에서 동적 생성 -->
+                    </div>
+                </div>
+                
+                <div class="shop-section">
+                    <div class="shop-section-title">
+                        <i class="fas fa-palette"></i>
+                        <span data-i18n="shop.themes">UI 테마</span>
+                    </div>
+                    <div class="shop-grid" id="shop-themes">
+                        <!-- JS에서 동적 생성 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             🏆 명예의 전당 + 업적
+             ═══════════════════════════════════════════════════════════ -->
+        <div class="screen" id="fame-screen">
+            <div class="screen-content">
+                <h2 class="screen-title" data-i18n="fame.title">🏆 명예의 전당</h2>
+                <p class="screen-subtitle" data-i18n="fame.subtitle">당신의 영광스러운 기록</p>
+                
+                <div id="fame-content">
+                    <!-- JS에서 동적 생성 (업적 포함) -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             💀 수치의 전당
+             ═══════════════════════════════════════════════════════════ -->
+        <div class="screen" id="shame-screen">
+            <div class="screen-content">
+                <h2 class="screen-title" data-i18n="shame.title">💀 수치의 전당</h2>
+                <p class="screen-subtitle" data-i18n="shame.subtitle">파괴된 것들의 무덤</p>
+                
+                <div class="shame-stats">
+                    <div class="shame-count" id="shame-count">0</div>
+                    <div data-i18n="shame.totalFails">총 실패</div>
+                </div>
+                
+                <div id="shame-list">
+                    <!-- JS에서 동적 생성 -->
+                </div>
+                
+                <button class="clear-btn hidden" id="btn-clear-shame">
+                    <i class="fas fa-trash"></i>
+                    <span data-i18n="shame.clear">기록 삭제</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             ⚙️ 설정 화면
+             ═══════════════════════════════════════════════════════════ -->
+        <div class="screen" id="settings-screen">
+            <div class="screen-content">
+                <h2 class="screen-title" data-i18n="settings.title">설정</h2>
+                
+                <div class="settings-group">
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.nickname">닉네임</span>
+                        <input type="text" class="settings-input" id="settings-nickname" maxlength="10">
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.language">언어</span>
+                        <div class="lang-select" id="settings-lang">
+                            <button class="lang-btn active" data-lang="ko">🇰🇷</button>
+                            <button class="lang-btn" data-lang="en">🇺🇸</button>
+                            <button class="lang-btn" data-lang="ja">🇯🇵</button>
+                            <button class="lang-btn" data-lang="zh">🇨🇳</button>
+                            <button class="lang-btn" data-lang="es">🇪🇸</button>
+                            <button class="lang-btn" data-lang="hi">🇮🇳</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.sound">효과음</span>
+                        <div class="toggle-switch active" id="toggle-sound"></div>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.vibration">진동</span>
+                        <div class="toggle-switch active" id="toggle-vibration"></div>
+                    </div>
+                </div>
+                
+                <button class="reset-btn" id="btn-reset">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span data-i18n="settings.reset">데이터 초기화</span>
+                </button>
+                
+                <!-- ═══════════════════════════════════════════════════════════
+                     🛠️ 개발자 모드 버튼 (강화)
+                     ═══════════════════════════════════════════════════════════ -->
+                <div class="dev-mode-section">
+                    <div class="dev-mode-divider">
+                        <span>🛠️ Developer Zone</span>
+                    </div>
+                    <button class="dev-mode-btn" id="btn-dev-mode">
+                        <i class="fas fa-flask"></i>
+                        <span data-i18n="settings.devMode">개발자 모드 (테스트용)</span>
+                    </button>
+                    <p class="dev-mode-desc" data-i18n="settings.devModeDesc">Don 10,000,000 + 전체 해금 + 즉시성공 버튼</p>
+                </div>
+                
+                <div class="app-version">DonDal Run v3.0 Final Edition</div>
+            </div>
+        </div>
+        
+        <!-- ═══════════════════════════════════════════════════════════
+             📑 하단 탭 네비게이션
+             ═══════════════════════════════════════════════════════════ -->
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="main">
+                <i class="fas fa-clock"></i>
+                <span>타이머</span>
+            </button>
+            <button class="tab-btn" data-tab="pokedex">
+                <i class="fas fa-book"></i>
+                <span>도감</span>
+            </button>
+            <button class="tab-btn" data-tab="shop">
+                <i class="fas fa-store"></i>
+                <span>상점</span>
+            </button>
+            <button class="tab-btn" data-tab="fame">
+                <i class="fas fa-trophy"></i>
+                <span>명예</span>
+            </button>
+            <button class="tab-btn" data-tab="shame">
+                <i class="fas fa-skull"></i>
+                <span>수치</span>
+            </button>
+            <button class="tab-btn" data-tab="settings">
+                <i class="fas fa-cog"></i>
+                <span>설정</span>
+            </button>
+        </nav>
+        
+    </div>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         🎉 환영 모달
+         ═══════════════════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="welcome-modal">
+        <div class="modal">
+            <div class="welcome-logo">🥚</div>
+            <h2 class="modal-title" id="welcome-title">환영합니다!</h2>
+            <p class="modal-desc" id="welcome-desc">집중하지 않으면, 모든 것이 썩어갑니다.</p>
+            
+            <div class="welcome-input-group">
+                <input type="text" class="welcome-input" id="welcome-nickname" placeholder="닉네임 입력" maxlength="10">
+                <span class="input-hint" id="welcome-hint">2~10자로 입력해주세요</span>
+            </div>
+            
+            <div class="welcome-lang-section">
+                <span class="welcome-lang-label" id="welcome-lang-label">언어 선택</span>
+                <div class="welcome-lang-select">
+                    <button class="welcome-lang-btn active" data-lang="ko">🇰🇷</button>
+                    <button class="welcome-lang-btn" data-lang="en">🇺🇸</button>
+                    <button class="welcome-lang-btn" data-lang="ja">🇯🇵</button>
+                    <button class="welcome-lang-btn" data-lang="zh">🇨🇳</button>
+                    <button class="welcome-lang-btn" data-lang="es">🇪🇸</button>
+                    <button class="welcome-lang-btn" data-lang="hi">🇮🇳</button>
+                </div>
+            </div>
+            
+            <button class="welcome-start-btn" id="welcome-start-btn" disabled>
+                <i class="fas fa-rocket"></i>
+                시작하기
+            </button>
+        </div>
+    </div>
+    
+    <!-- ═══════════════════════════════════════════════════════════
+         🎊 이펙트 컨테이너
+         ═══════════════════════════════════════════════════════════ -->
+    <div id="confetti-container"></div>
+    <div class="failure-overlay" id="failure-overlay"></div>
+    
+    <!-- Scripts (순서 중요: lang.js → script.js) -->
+    <script src="lang.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

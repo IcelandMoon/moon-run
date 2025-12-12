@@ -1,0 +1,1901 @@
+/**
+ * ════════════════════════════════════════════════════════════════════════════
+ * 🎨 style.css - DonDal Run v3.0 Final Edition
+ * ════════════════════════════════════════════════════════════════════════════
+ * - 모든 화면 max-width: 600px 통일
+ * - 20개 카테고리 그리드 (5열)
+ * - 6개 테마 지원 (dark, neon, gold, nature, pink, white)
+ * - 업적 시스템 UI
+ * - Next Tier 프리뷰 UI
+ * - 즉시 성공 버튼
+ * ════════════════════════════════════════════════════════════════════════════
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎨 CSS 변수 (테마 시스템)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    /* 기본 다크 테마 */
+    --bg-primary: #0d0d1a;
+    --bg-secondary: #1a1a2e;
+    --bg-card: #16213e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-muted: #666666;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --accent-dark: #5b4cdb;
+    --success: #00b894;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --gold: #ffd700;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --glow: 0 0 20px rgba(108, 92, 231, 0.5);
+}
+
+/* 네온 사이버 테마 */
+[data-theme="neon"] {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-card: #1a1a25;
+    --text-primary: #00ffff;
+    --text-secondary: #ff00ff;
+    --accent: #00ffff;
+    --accent-light: #7fffff;
+    --accent-dark: #00cccc;
+    --success: #00ff00;
+    --danger: #ff0066;
+    --warning: #ffff00;
+    --gold: #ffd700;
+    --border-color: rgba(0, 255, 255, 0.3);
+    --shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+    --glow: 0 0 30px rgba(0, 255, 255, 0.6);
+}
+
+/* 로얄 골드 테마 */
+[data-theme="gold"] {
+    --bg-primary: #1a1408;
+    --bg-secondary: #2d2510;
+    --bg-card: #3d3218;
+    --text-primary: #ffd700;
+    --text-secondary: #daa520;
+    --accent: #ffd700;
+    --accent-light: #ffe55c;
+    --accent-dark: #ccac00;
+    --success: #32cd32;
+    --danger: #dc143c;
+    --warning: #ff8c00;
+    --gold: #ffd700;
+    --border-color: rgba(255, 215, 0, 0.3);
+    --shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+    --glow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+/* 포레스트 테마 */
+[data-theme="nature"] {
+    --bg-primary: #0d1f0d;
+    --bg-secondary: #1a3d1a;
+    --bg-card: #2d5a2d;
+    --text-primary: #90ee90;
+    --text-secondary: #98fb98;
+    --accent: #228b22;
+    --accent-light: #32cd32;
+    --accent-dark: #006400;
+    --success: #00ff7f;
+    --danger: #ff6347;
+    --warning: #ffa500;
+    --gold: #ffd700;
+    --border-color: rgba(144, 238, 144, 0.3);
+    --shadow: 0 4px 20px rgba(34, 139, 34, 0.3);
+    --glow: 0 0 20px rgba(50, 205, 50, 0.5);
+}
+
+/* 블라썸 핑크 테마 */
+[data-theme="pink"] {
+    --bg-primary: #1a0d14;
+    --bg-secondary: #2d1a24;
+    --bg-card: #3d2a34;
+    --text-primary: #ffb6c1;
+    --text-secondary: #ff69b4;
+    --accent: #ff1493;
+    --accent-light: #ff69b4;
+    --accent-dark: #c71585;
+    --success: #00fa9a;
+    --danger: #ff4500;
+    --warning: #ffa07a;
+    --gold: #ffd700;
+    --border-color: rgba(255, 182, 193, 0.3);
+    --shadow: 0 4px 20px rgba(255, 20, 147, 0.2);
+    --glow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+/* 퓨어 화이트 테마 */
+[data-theme="white"] {
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a5a;
+    --text-muted: #8a8a9a;
+    --accent: #6c5ce7;
+    --accent-light: #a29bfe;
+    --accent-dark: #5b4cdb;
+    --success: #00b894;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --gold: #f1c40f;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --glow: 0 0 20px rgba(108, 92, 231, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🔄 리셋 & 기본 스타일
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📱 앱 컨테이너 (600px 통일)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: var(--bg-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📌 헤더
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+}
+
+.don-balance {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-card);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.don-balance i {
+    font-size: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📱 화면 (Screen) 공통
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.screen {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 80px;
+}
+
+.screen.active {
+    display: block;
+}
+
+.screen-content {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.screen-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.screen-subtitle {
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🏠 메인 화면
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.section-title i {
+    color: var(--accent);
+}
+
+/* 카테고리 그리드 (20개 → 5열) */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.category-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px;
+    background: var(--bg-card);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 70px;
+}
+
+.category-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.category-btn.active {
+    border-color: var(--accent);
+    background: rgba(108, 92, 231, 0.2);
+    box-shadow: var(--glow);
+}
+
+.category-btn.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.category-btn.locked:hover {
+    transform: none;
+    border-color: transparent;
+}
+
+.category-icon {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.category-name {
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.2;
+    word-break: keep-all;
+}
+
+.category-lock {
+    font-size: 0.8rem;
+    opacity: 0.5;
+}
+
+/* 티어 표시 */
+.tier-display {
+    text-align: center;
+    padding: 24px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.tier-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: var(--accent);
+    color: white;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#tier-icon {
+    font-size: 3.5rem;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.tier-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+/* XP 바 */
+.xp-bar {
+    height: 8px;
+    background: var(--bg-secondary);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.tier-progress-text {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🔮 Next Tier 프리뷰
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.next-tier-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(162, 155, 254, 0.1));
+    border: 2px dashed var(--accent);
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.preview-current {
+    font-size: 2.5rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.preview-arrow {
+    font-size: 1.5rem;
+    animation: arrowPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowPulse {
+    0%, 100% { 
+        opacity: 0.5; 
+        transform: translateX(0); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: translateX(5px); 
+    }
+}
+
+.preview-next {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.preview-mystery {
+    font-size: 2.5rem;
+    opacity: 0.7;
+    animation: mysteryPulse 2s ease-in-out infinite;
+}
+
+@keyframes mysteryPulse {
+    0%, 100% { 
+        opacity: 0.5; 
+        transform: scale(1); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.1); 
+    }
+}
+
+.preview-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ⏰ 시간 설정
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.time-section {
+    margin-bottom: 24px;
+}
+
+.time-display {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.time-value {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+}
+
+.time-unit {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-left: 4px;
+}
+
+.time-slider {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--bg-card);
+    border-radius: 4px;
+    outline: none;
+    margin-bottom: 16px;
+}
+
+.time-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--glow);
+}
+
+.time-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.time-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.preset-btn {
+    padding: 8px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.preset-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* 시작 버튼 */
+.start-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    border: none;
+    border-radius: 16px;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: var(--glow);
+}
+
+.start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(108, 92, 231, 0.5);
+}
+
+.start-btn:active {
+    transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ⏱️ 타이머 화면
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.timer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.warning-banner {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, var(--danger), #c0392b);
+    color: white;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.warning-banner.show {
+    display: block;
+    animation: warningPulse 1s ease-in-out infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 캐릭터 영역 */
+.character-area {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.status-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 4px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.character-visual {
+    font-size: 5rem;
+    z-index: 1;
+    transition: all 0.5s ease;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+}
+
+/* 부화 애니메이션 단계 */
+.character-visual.hatch-stage-1 {
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.character-visual.hatch-stage-2 {
+    animation: wobble 1s ease-in-out infinite;
+}
+
+.character-visual.hatch-stage-3 {
+    animation: shake 0.3s ease-in-out infinite;
+}
+
+.character-visual.hatch-complete {
+    animation: celebrate 0.8s ease-out;
+}
+
+.character-visual.hatch-fail {
+    animation: fall 0.5s ease-in forwards;
+    filter: grayscale(100%) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(-2px) rotate(-2deg); }
+    50% { transform: translateX(2px) rotate(2deg); }
+}
+
+@keyframes celebrate {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    100% { transform: translateY(20px) rotate(15deg); opacity: 0.5; }
+}
+
+/* 타이머 표시 */
+.timer-display {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.timer-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.timer-value {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+/* 진행률 */
+.progress-section {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: var(--bg-card);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--success));
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.current-form {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.form-name {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* 격언 */
+.quote-display {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    padding: 16px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    border-left: 3px solid var(--accent);
+}
+
+/* 타이머 버튼들 */
+.timer-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+}
+
+.timer-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-pause {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.btn-pause:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-giveup {
+    background: rgba(231, 76, 60, 0.2);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+.btn-giveup:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* 즉시 성공 버튼 (개발자 모드) */
+.btn-instant {
+    background: linear-gradient(135deg, #ffd700, #ffaa00);
+    color: #1a1a2e;
+    border: none;
+    animation: instantPulse 2s ease-in-out infinite;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.btn-instant:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+}
+
+@keyframes instantPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.8); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📊 결과 화면
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.result-content {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.result-character {
+    font-size: 6rem;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.4));
+}
+
+.result-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.result-title.success {
+    color: var(--success);
+}
+
+.result-title.fail {
+    color: var(--danger);
+}
+
+.result-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+/* 새 형태 알림 */
+.new-form-notice {
+    background: linear-gradient(135deg, rgba(0, 184, 148, 0.2), rgba(0, 206, 201, 0.2));
+    border: 2px solid var(--success);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.new-form-notice.hidden {
+    display: none;
+}
+
+.new-form-label {
+    font-size: 0.8rem;
+    color: var(--success);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.new-form-icon {
+    font-size: 3rem;
+    margin-bottom: 8px;
+}
+
+.new-form-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* 결과 통계 */
+.result-stats {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+}
+
+.stat-value {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-value.don {
+    color: var(--gold);
+}
+
+/* 홈 버튼 */
+.btn-home {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-home:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📖 도감 화면
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.pokedex-stat {
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.pokedex-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.pokedex-stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 도감 카테고리 카드 */
+.pokedex-category {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.pokedex-category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pokedex-category-icon {
+    font-size: 1.8rem;
+}
+
+.pokedex-category-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.pokedex-tiers {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.pokedex-tier {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 4px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.pokedex-tier.locked {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+.pokedex-tier.unlocked {
+    border: 2px solid var(--accent);
+}
+
+.pokedex-tier-icon {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.pokedex-tier-name {
+    font-size: 0.6rem;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🛒 상점 화면
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.shop-section {
+    margin-bottom: 32px;
+}
+
+.shop-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.shop-section-title i {
+    color: var(--accent);
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.shop-item {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.shop-item:hover {
+    border-color: var(--accent);
+}
+
+.shop-item.owned {
+    border-color: var(--success);
+    opacity: 0.8;
+}
+
+.shop-item.equipped {
+    border-color: var(--gold);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.shop-item-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.shop-item-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.shop-item-price {
+    font-size: 0.85rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.shop-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.shop-btn.buy {
+    background: var(--accent);
+    color: white;
+}
+
+.shop-btn.buy:hover {
+    background: var(--accent-dark);
+}
+
+.shop-btn.owned {
+    background: var(--success);
+    color: white;
+    cursor: default;
+}
+
+.shop-btn.equipped {
+    background: var(--gold);
+    color: #1a1a2e;
+    cursor: default;
+}
+
+.shop-btn.equip {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.shop-btn.equip:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🏆 명예의 전당 + 업적 시스템
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+#fame-content {
+    text-align: center;
+}
+
+.fame-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.fame-stat {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 16px 8px;
+}
+
+.fame-stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.fame-stat-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.fame-boast {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.fame-boast-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.fame-boast-rank {
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+/* 업적 섹션 */
+.achievements-section {
+    text-align: left;
+}
+
+.achievements-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.achievement-card {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.achievement-card.locked {
+    opacity: 0.4;
+    filter: grayscale(100%);
+}
+
+.achievement-card.unlocked {
+    border-color: var(--success);
+    box-shadow: 0 0 15px rgba(0, 184, 148, 0.3);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.achievement-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.achievement-desc {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.achievement-status {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.achievement-status.locked {
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+}
+
+.achievement-status.unlocked {
+    background: var(--success);
+    color: white;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   💀 수치의 전당
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.shame-stats {
+    text-align: center;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(231, 76, 60, 0.2), rgba(192, 57, 43, 0.2));
+    border: 2px solid var(--danger);
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.shame-count {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--danger);
+}
+
+#shame-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.shame-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--danger);
+}
+
+.shame-item-icon {
+    font-size: 1.5rem;
+    opacity: 0.6;
+}
+
+.shame-item-info {
+    flex: 1;
+}
+
+.shame-item-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.shame-item-date {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.shame-empty {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.clear-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--danger);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.clear-btn:hover {
+    background: #c0392b;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ⚙️ 설정 화면
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.settings-group {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 4px 16px;
+    margin-bottom: 16px;
+}
+
+.settings-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.settings-item:last-child {
+    border-bottom: none;
+}
+
+.settings-label {
+    font-size: 1rem;
+    color: var(--text-primary);
+}
+
+.settings-input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    width: 150px;
+    text-align: right;
+}
+
+.settings-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* 언어 선택 */
+.lang-select {
+    display: flex;
+    gap: 8px;
+}
+
+.lang-btn {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lang-btn:hover {
+    border-color: var(--accent);
+}
+
+.lang-btn.active {
+    border-color: var(--accent);
+    background: rgba(108, 92, 231, 0.2);
+}
+
+/* 토글 스위치 */
+.toggle-switch {
+    width: 52px;
+    height: 28px;
+    background: var(--bg-secondary);
+    border-radius: 14px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: all 0.3s ease;
+}
+
+.toggle-switch.active {
+    background: var(--accent);
+}
+
+.toggle-switch.active::after {
+    background: white;
+    left: 27px;
+}
+
+/* 리셋 버튼 */
+.reset-btn {
+    width: 100%;
+    padding: 16px;
+    background: rgba(231, 76, 60, 0.2);
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+    color: var(--danger);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.reset-btn:hover {
+    background: var(--danger);
+    color: white;
+}
+
+/* 개발자 모드 섹션 */
+.dev-mode-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.dev-mode-divider {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.dev-mode-divider span {
+    background: var(--bg-primary);
+    padding: 0 12px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.dev-mode-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2d3436, #636e72);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.dev-mode-btn:hover {
+    background: linear-gradient(135deg, #636e72, #2d3436);
+    border-color: var(--accent);
+}
+
+.dev-mode-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.app-version {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 24px;
+    padding-bottom: 20px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📑 하단 탭 네비게이션
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.tab-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: space-around;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: 8px 0 12px;
+    z-index: 100;
+}
+
+.tab-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn i {
+    font-size: 1.2rem;
+}
+
+.tab-btn.active {
+    color: var(--accent);
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎉 환영 모달
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay.hidden {
+    display: none;
+}
+
+.modal {
+    background: var(--bg-secondary);
+    border-radius: 24px;
+    padding: 32px 24px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.welcome-logo {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.modal-desc {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.welcome-input-group {
+    margin-bottom: 20px;
+}
+
+.welcome-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.welcome-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.input-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.input-hint.valid {
+    color: var(--success);
+}
+
+.welcome-lang-section {
+    margin-bottom: 24px;
+}
+
+.welcome-lang-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.welcome-lang-select {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.welcome-lang-btn {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-card);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-lang-btn:hover {
+    border-color: var(--accent);
+    transform: scale(1.05);
+}
+
+.welcome-lang-btn.active {
+    border-color: var(--accent);
+    background: rgba(108, 92, 231, 0.2);
+    box-shadow: var(--glow);
+}
+
+.welcome-start-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.welcome-start-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.welcome-start-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎊 이펙트
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.failure-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1500;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.failure-overlay.show {
+    opacity: 1;
+    background: radial-gradient(circle, transparent 30%, rgba(231, 76, 60, 0.3) 100%);
+    animation: failurePulse 0.5s ease-out;
+}
+
+@keyframes failurePulse {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📱 반응형 (모바일 최적화)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 480px) {
+    /* 카테고리 그리드: 4열로 변경 */
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+    }
+    
+    .category-btn {
+        padding: 8px 2px;
+        min-height: 60px;
+    }
+    
+    .category-icon {
+        font-size: 1.3rem;
+    }
+    
+    .category-name {
+        font-size: 0.6rem;
+    }
+    
+    /* 타이머 크기 조정 */
+    .timer-value {
+        font-size: 3rem;
+    }
+    
+    .character-visual {
+        font-size: 4rem;
+    }
+    
+    .character-area {
+        width: 150px;
+        height: 150px;
+    }
+    
+    /* 도감 티어 그리드 */
+    .pokedex-tiers {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+    }
+    
+    .pokedex-tier {
+        padding: 8px 2px;
+    }
+    
+    .pokedex-tier-icon {
+        font-size: 1.2rem;
+    }
+    
+    /* 업적 그리드 */
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* 명예의 전당 통계 */
+    .fame-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    
+    .fame-stat {
+        padding: 12px 4px;
+    }
+    
+    .fame-stat-value {
+        font-size: 1.2rem;
+    }
+    
+    .fame-stat-label {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 360px) {
+    /* 매우 작은 화면 */
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+    }
+    
+    .category-btn {
+        padding: 6px 2px;
+        min-height: 55px;
+    }
+    
+    .category-icon {
+        font-size: 1.1rem;
+    }
+    
+    .time-value {
+        font-size: 3rem;
+    }
+    
+    .timer-value {
+        font-size: 2.5rem;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🔧 유틸리티 클래스
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
